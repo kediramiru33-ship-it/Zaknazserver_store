@@ -10,10 +10,24 @@
     body { margin: 0; padding: 14px; background: #f3f6fb; color: #111827; padding-bottom: 40px; }
     
     /* Header & Language Toggle */
-    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .brand { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 800; color: #0b5ed7; }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 6px; }
+    .brand { display: flex; align-items: center; gap: 6px; font-size: 16px; font-weight: 800; color: #0b5ed7; }
+    .header-actions { display: flex; align-items: center; gap: 6px; }
+    .support-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #dbeafe;
+      color: #0b5ed7;
+      text-decoration: none;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid #93c5fd;
+    }
     .lang-switch { display: flex; background: #e5e7eb; border-radius: 20px; padding: 2px; }
-    .lang-btn { border: none; background: transparent; padding: 5px 12px; border-radius: 18px; font-size: 12px; font-weight: 700; cursor: pointer; color: #374151; }
+    .lang-btn { border: none; background: transparent; padding: 5px 10px; border-radius: 18px; font-size: 11px; font-weight: 700; cursor: pointer; color: #374151; }
     .lang-btn.active { background: #0b5ed7; color: #fff; }
 
     /* Box Cards (Check & Refresh) */
@@ -46,6 +60,31 @@
 
     .buy-btn { width: 100%; background: #0b5ed7; color: #fff; border: none; padding: 14px; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; margin-bottom: 16px; }
 
+    /* Support Contact Card */
+    .support-card {
+      background: #ffffff;
+      border: 1.5px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .support-info-title { font-size: 14px; font-weight: 800; color: #111827; }
+    .support-info-sub { font-size: 12px; color: #4b5563; margin-top: 2px; }
+    .support-chat-btn {
+      background: #0b5ed7;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
     /* Bottom Sheet Modal (Step 1 & Step 2) */
     .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 50; align-items: flex-end; }
     .overlay.open { display: flex; }
@@ -59,7 +98,43 @@
     .modal input { width: 100%; padding: 12px; border: 1.5px solid #d1d5db; border-radius: 10px; font-size: 15px; outline: none; margin-bottom: 6px; }
     .modal input:focus { border-color: #0b5ed7; }
     .hint { font-size: 12px; color: #6b7280; margin-bottom: 14px; line-height: 1.4; }
-    .pay-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 12px; font-size: 13px; margin-bottom: 12px; line-height: 1.5; }
+    
+    /* Highlighted Copyable Phone Box */
+    .pay-box { background: #eff6ff; border: 1.5px solid #93c5fd; border-radius: 12px; padding: 12px; font-size: 13px; margin-bottom: 12px; line-height: 1.5; }
+    .phone-copy-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #ffffff;
+      border: 2px dashed #0b5ed7;
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 8px 0;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .phone-copy-card:active {
+      background: #dbeafe;
+      transform: scale(0.98);
+    }
+    .phone-number-text {
+      font-size: 22px;
+      font-weight: 900;
+      color: #0b5ed7;
+      letter-spacing: 1px;
+    }
+    .copy-badge {
+      background: #0b5ed7;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+    .copy-badge.copied {
+      background: #16a34a;
+    }
+
     .error { color: #dc2626; font-size: 12px; font-weight: 600; margin-bottom: 10px; display: none; }
     .back-link { background: none; border: none; color: #0b5ed7; font-size: 13px; font-weight: 700; cursor: pointer; padding: 0; margin-bottom: 10px; }
   </style>
@@ -69,9 +144,12 @@
   <!-- Header -->
   <div class="header">
     <div class="brand">⚡ ZAKNAZ STORE</div>
-    <div class="lang-switch">
-      <button class="lang-btn active" id="btnEn" onclick="setLang('en')">English</button>
-      <button class="lang-btn" id="btnAm" onclick="setLang('am')">አማርኛ</button>
+    <div class="header-actions">
+      <a href="https://t.me/zaknaz" class="support-pill" onclick="openSupport(event)">🆘 @zaknaz</a>
+      <div class="lang-switch">
+        <button class="lang-btn active" id="btnEn" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" id="btnAm" onclick="setLang('am')">አማ</button>
+      </div>
     </div>
   </div>
 
@@ -106,6 +184,15 @@
     </div>
   </div>
 
+  <!-- 5. Support Contact Box -->
+  <div class="support-card">
+    <div>
+      <div class="support-info-title" id="txtSupportTitle">🆘 Need Help? / እርዳታ ይፈልጋሉ?</div>
+      <div class="support-info-sub">Telegram: <b>@zaknaz</b> · 📞 <b>0933597487</b></div>
+    </div>
+    <a href="https://t.me/zaknaz" class="support-chat-btn" onclick="openSupport(event)" id="btnSupportChat">Chat / ያግኙን</a>
+  </div>
+
   <!-- Checkout Modal (Step 1 of 2 & Step 2 of 2) -->
   <div class="overlay" id="checkoutOverlay">
     <div class="modal">
@@ -132,8 +219,15 @@
       <div id="step2Box" style="display:none;">
         <button class="back-link" id="btnBackStep1" onclick="backToStep1()">← Back to serial number</button>
         <div class="pay-box">
-          📲 <b>Telebirr / ቴሌብር፦</b> <code>0933597487</code><br/>
+          <div style="font-weight:700; color:#1e3a8a;">📲 Telebirr / በቴሌብር ይክፈሉ (ለመቅዳት ቁጥሩን ይንኩ)፦</div>
+          <div class="phone-copy-card" onclick="copyPhoneNumber()">
+            <span class="phone-number-text" id="telebirrNumber">0933597487</span>
+            <span class="copy-badge" id="copyStatus">📋 Copy / ኮፒ</span>
+          </div>
           <span id="txtPayInst">ክፍያውን ከፈጸሙ በኋላ የቴሌብር ደረሰኝ ቁጥሩን (Transaction ID) ከታች ያስገቡ።</span>
+          <div style="margin-top:6px; font-size:12px;">
+            🆘 እርዳታ ከፈለጉ፦ <a href="https://t.me/zaknaz" onclick="openSupport(event)" style="color:#0b5ed7; font-weight:700;">@zaknaz</a>
+          </div>
         </div>
 
         <label for="receiptInput" id="lblReceipt">Telebirr Receipt / Transaction ID</label>
@@ -149,6 +243,15 @@
     tg.expand();
 
     let lang = "en";
+
+    function openSupport(e) {
+      if (e) e.preventDefault();
+      if (tg && tg.openTelegramLink) {
+        tg.openTelegramLink("https://t.me/zaknaz");
+      } else {
+        window.open("https://t.me/zaknaz", "_blank");
+      }
+    }
 
     const CATALOG = [
       {
@@ -220,6 +323,35 @@
 
     let selectedService = CATALOG[0];
     let selectedPlan = CATALOG[0].plans[1];
+
+    function copyPhoneNumber() {
+      const phone = "0933597487";
+      const badge = document.getElementById("copyStatus");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(phone).then(() => showCopied(badge)).catch(() => fallbackCopy(phone, badge));
+      } else {
+        fallbackCopy(phone, badge);
+      }
+    }
+
+    function fallbackCopy(text, badge) {
+      const tempInput = document.createElement("input");
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempInput);
+      showCopied(badge);
+    }
+
+    function showCopied(badge) {
+      badge.innerText = "✅ Copied / ተቀድቷል";
+      badge.classList.add("copied");
+      setTimeout(() => {
+        badge.innerText = "📋 Copy / ኮፒ";
+        badge.classList.remove("copied");
+      }, 2000);
+    }
 
     function setLang(newLang) {
       lang = newLang;
