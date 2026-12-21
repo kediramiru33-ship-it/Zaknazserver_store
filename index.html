@@ -94,7 +94,7 @@
   <!-- 3. Plans Grid -->
   <div class="grid" id="planGrid"></div>
 
-  <button class="buy-btn" id="openModalBtn" onclick="openCheckout()">Buy 3 Months · from 790 ETB</button>
+  <button class="buy-btn" id="openModalBtn" onclick="openCheckout()">Buy 3 Months · from 940 ETB</button>
 
   <!-- 4. Refresh Gseek Box -->
   <div class="box">
@@ -112,7 +112,7 @@
       <div class="modal-head">
         <div>
           <div class="step-badge" id="stepBadge">STEP 1 OF 2 · DETAILS</div>
-          <div class="modal-title" id="modalSummary">Gseek (Red) · 3 Months — 790 ETB</div>
+          <div class="modal-title" id="modalSummary">Gseek (Red) · 3 Months — 940 ETB</div>
         </div>
         <button class="close-btn" onclick="closeCheckout()">✕</button>
       </div>
@@ -132,7 +132,7 @@
       <div id="step2Box" style="display:none;">
         <button class="back-link" id="btnBackStep1" onclick="backToStep1()">← Back to serial number</button>
         <div class="pay-box">
-          📲 <b>Telebirr / ቴሌብር፦</b> <code>09XXXXXXXX</code> (<b>የአንተ ስም</b>)<br/>
+          📲 <b>Telebirr / ቴሌብር፦</b> <code>0933597487</code><br/>
           <span id="txtPayInst">ክፍያውን ከፈጸሙ በኋላ የቴሌብር ደረሰኝ ቁጥሩን (Transaction ID) ከታች ያስገቡ።</span>
         </div>
 
@@ -161,10 +161,10 @@
         descAm: "በዲኮደርዎ ሴሪያል ቁጥር የሚከፈት።",
         needsSerial: true,
         plans: [
-          { labelEn: "1 Month", labelAm: "1 ወር", price: 300, note: "300 ETB / month" },
-          { labelEn: "3 Months", labelAm: "3 ወር", price: 790, note: "263 ETB / month" },
-          { labelEn: "6 Months", labelAm: "6 ወር", price: 1530, note: "255 ETB / month" },
-          { labelEn: "1 Year", labelAm: "1 ዓመት", price: 2940, note: "245 ETB / month" }
+          { labelEn: "1 Month", labelAm: "1 ወር", price: 450, note: "450 ETB / month" },
+          { labelEn: "3 Months", labelAm: "3 ወር", price: 940, note: "313 ETB / month" },
+          { labelEn: "6 Months", labelAm: "6 ወር", price: 1680, note: "280 ETB / month" },
+          { labelEn: "1 Year", labelAm: "1 ዓመት", price: 3090, note: "258 ETB / month" }
         ]
       },
       {
@@ -177,9 +177,9 @@
         descAm: "ፈጣን የስፖርት ቻናሎች መክፈቻ ኮድ።",
         needsSerial: false,
         plans: [
-          { labelEn: "3 Months", labelAm: "3 ወር", price: 650, note: "Sport Code" },
-          { labelEn: "6 Months", labelAm: "6 ወር", price: 1100, note: "Sport Code" },
-          { labelEn: "1 Year", labelAm: "1 ዓመት", price: 1950, note: "Sport Code" }
+          { labelEn: "3 Months", labelAm: "3 ወር", price: 750, note: "Sport Code" },
+          { labelEn: "6 Months", labelAm: "6 ወር", price: 1200, note: "Sport Code" },
+          { labelEn: "1 Year", labelAm: "1 ዓመት", price: 2050, note: "Sport Code" }
         ]
       },
       {
@@ -192,11 +192,11 @@
         descAm: "በሪሲቨርዎ ሴሪያል ቁጥር የሚሞላ VIP ሰርቨር።",
         needsSerial: true,
         plans: [
-          { labelEn: "VIP 1 · 3 Months", labelAm: "VIP 1 · 3 ወር", price: 2550, note: "Forever / Funcam" },
-          { labelEn: "VIP 1 · 6 Months", labelAm: "VIP 1 · 6 ወር", price: 4320, note: "Forever / Funcam" },
-          { labelEn: "VIP 1 · 1 Year", labelAm: "VIP 1 · 1 ዓመት", price: 7840, note: "Forever / Funcam" },
-          { labelEn: "VIP 2 · 3 Months", labelAm: "VIP 2 · 3 ወር", price: 2940, note: "Apollo5 + VIP" },
-          { labelEn: "VIP 2 · 1 Year", labelAm: "VIP 2 · 1 ዓመት", price: 9020, note: "Apollo5 + VIP" }
+          { labelEn: "VIP 1 · 3 Months", labelAm: "VIP 1 · 3 ወር", price: 2650, note: "Forever / Funcam" },
+          { labelEn: "VIP 1 · 6 Months", labelAm: "VIP 1 · 6 ወር", price: 4420, note: "Forever / Funcam" },
+          { labelEn: "VIP 1 · 1 Year", labelAm: "VIP 1 · 1 ዓመት", price: 7940, note: "Forever / Funcam" },
+          { labelEn: "VIP 2 · 3 Months", labelAm: "VIP 2 · 3 ወር", price: 3040, note: "Apollo5 + VIP" },
+          { labelEn: "VIP 2 · 1 Year", labelAm: "VIP 2 · 1 ዓመት", price: 9120, note: "Apollo5 + VIP" }
         ]
       },
       {
@@ -209,11 +209,11 @@
         descAm: "ኮዱ በቀጥታ በቴሌግራም ይላክልዎታል።",
         needsSerial: false,
         plans: [
-          { labelEn: "Apollo 1 Month", labelAm: "Apollo 1 ወር", price: 200, note: "Stream Service" },
-          { labelEn: "Apollo 3 Months", labelAm: "Apollo 3 ወር", price: 450, note: "Stream Service" },
-          { labelEn: "Apollo 1 Year", labelAm: "Apollo 1 ዓመት", price: 1230, note: "Stream Service" },
-          { labelEn: "ETV PRO Receiver 15M", labelAm: "ETV PRO Receiver 15 ወር", price: 900, note: "15 Months" },
-          { labelEn: "ETV PRO Android 15M", labelAm: "ETV PRO Android 15 ወር", price: 1500, note: "15 Months" }
+          { labelEn: "Apollo 1 Month", labelAm: "Apollo 1 ወር", price: 300, note: "Stream Service" },
+          { labelEn: "Apollo 3 Months", labelAm: "Apollo 3 ወር", price: 550, note: "Stream Service" },
+          { labelEn: "Apollo 1 Year", labelAm: "Apollo 1 ዓመት", price: 1330, note: "Stream Service" },
+          { labelEn: "ETV PRO Receiver 15M", labelAm: "ETV PRO Receiver 15 ወር", price: 1000, note: "15 Months" },
+          { labelEn: "ETV PRO Android 15M", labelAm: "ETV PRO Android 15 ወር", price: 1600, note: "15 Months" }
         ]
       }
     ];
