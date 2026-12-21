@@ -239,8 +239,11 @@
   </div>
 
   <script>
-    const tg = window.Telegram.WebApp;
-    tg.expand();
+    const tg = window.Telegram ? window.Telegram.WebApp : null;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
 
     let lang = "en";
 
@@ -250,6 +253,34 @@
         tg.openTelegramLink("https://t.me/zaknaz");
       } else {
         window.open("https://t.me/zaknaz", "_blank");
+      }
+    }
+
+    function sendPayloadToBot(payloadObj, fallbackText) {
+      const jsonStr = JSON.stringify(payloadObj);
+      // tg.sendData works ONLY when opened from a ReplyKeyboardButton
+      if (tg && typeof tg.sendData === "function") {
+        try {
+          tg.sendData(jsonStr);
+        } catch (err) {
+          openTelegramDirect(fallbackText);
+        }
+      } else {
+        openTelegramDirect(fallbackText);
+      }
+
+      // Fallback: if Mini App did not close within 600ms (e.g. opened via Menu Button), forward directly to @zaknaz
+      setTimeout(() => {
+        openTelegramDirect(fallbackText);
+      }, 600);
+    }
+
+    function openTelegramDirect(text) {
+      const url = "https://t.me/zaknaz?text=" + encodeURIComponent(text);
+      if (tg && tg.openTelegramLink) {
+        tg.openTelegramLink(url);
+      } else {
+        window.open(url, "_blank");
       }
     }
 
@@ -407,10 +438,8 @@
           : "እባክዎ ለ Refresh ትክክለኛ 12 አሃዝ የዲኮደር ሴሪያል ቁጥር ያስገቡ።");
         return;
       }
-      tg.sendData(JSON.stringify({
-        type: "refresh",
-        serial: val
-      }));
+      const msg = `🔄 Gseek Refresh Request\nSerial: ${val}`;
+      sendPayloadToBot({ type: "refresh", serial: val }, msg);
     }
 
     function renderTabs() {
@@ -520,14 +549,22 @@
         return;
       }
 
-      tg.sendData(JSON.stringify({
+      const finalSerial = selectedService.needsSerial ? serial : "Not Required (Code)";
+      const fallbackMsg =
+        `🛒 New Order (Zaknaz Store)\n` +
+        `Service: ${selectedService.nameEn} (${selectedPlan.labelEn})\n` +
+        `Price: ${selectedPlan.price} ETB\n` +
+        `Serial: ${finalSerial}\n` +
+        `Telebirr Receipt: ${receipt}`;
+
+      sendPayloadToBot({
         type: "order",
         service: selectedService.nameEn,
         plan: selectedPlan.labelEn,
         price: selectedPlan.price,
-        serial: selectedService.needsSerial ? serial : "Not Required (Code)",
+        serial: finalSerial,
         receipt: receipt
-      }));
+      }, fallbackMsg);
     }
 
     renderTabs();
