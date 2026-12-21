@@ -276,13 +276,13 @@
         tabAm: "24H Sport Code",
         nameEn: "24H Sport Code",
         nameAm: "24H Sport Code (የስፖርት ኮድ)",
-        descEn: "Instant sport activation code.",
-        descAm: "ፈጣን የስፖርት ቻናሎች መክፈቻ ኮድ።",
-        needsSerial: false,
+        descEn: "Activated on your receiver serial number.",
+        descAm: "በዲኮደርዎ ሴሪያል ቁጥር የሚከፈት የስፖርት አገልግሎት።",
+        needsSerial: true,
         plans: [
-          { labelEn: "3 Months", labelAm: "3 ወር", price: 750, note: "Sport Code" },
-          { labelEn: "6 Months", labelAm: "6 ወር", price: 1200, note: "Sport Code" },
-          { labelEn: "1 Year", labelAm: "1 ዓመት", price: 2050, note: "Sport Code" }
+          { labelEn: "3 Months", labelAm: "3 ወር", price: 750, note: "Sport Package" },
+          { labelEn: "6 Months", labelAm: "6 ወር", price: 1200, note: "Sport Package" },
+          { labelEn: "1 Year", labelAm: "1 ዓመት", price: 2050, note: "Sport Package" }
         ]
       },
       {
@@ -393,8 +393,8 @@
         res.style.background = "#dcfce7";
         res.style.color = "#15803d";
         res.innerText = lang === "en"
-          ? `✅ Serial ${val} is valid! Supports Gseek (Red) & VIP Servers.`
-          : `✅ ሴሪያል ቁጥር ${val} ትክክል ነው! Gseek (ቀይ) እና VIP ሰርቨሮችን ይቀበላል።`;
+          ? `✅ Serial ${val} is valid! Supports Gseek (Red), 24H Sport & VIP Servers.`
+          : `✅ ሴሪያል ቁጥር ${val} ትክክል ነው! Gseek (ቀይ)፣ 24H Sport እና VIP ሰርቨሮችን ይቀበላል።`;
         document.getElementById("serialInput").value = val;
       }
     }
