@@ -1,410 +1,405 @@
 <!DOCTYPE html>
 <html lang="am">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zaknaz Server Store</title>
-    <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <style>
-        :root {
-            --bg-color: var(--tg-theme-bg-color, #111827);
-            --card-bg: var(--tg-theme-secondary-bg-color, #1f2937);
-            --text-color: var(--tg-theme-text-color, #f9fafb);
-            --hint-color: var(--tg-theme-hint-color, #9ca3af);
-            --accent: #0088cc;
-            --green: #10b981;
-            --red: #ef4444;
-        }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            margin: 0;
-            padding: 16px;
-            padding-bottom: 40px;
-        }
-        .top-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 18px;
-            padding-bottom: 12px;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-        }
-        .top-bar h2 {
-            margin: 0;
-            font-size: 19px;
-            color: var(--accent);
-        }
-        .lang-btn {
-            background: var(--card-bg);
-            color: var(--text-color);
-            border: 1px solid rgba(255,255,255,0.2);
-            padding: 6px 12px;
-            border-radius: 8px;
-            font-size: 13px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-        .tabs {
-            display: flex;
-            gap: 8px;
-            overflow-x: auto;
-            margin-bottom: 18px;
-            padding-bottom: 4px;
-        }
-        .tab {
-            background: var(--card-bg);
-            color: var(--hint-color);
-            border: none;
-            padding: 10px 14px;
-            border-radius: 10px;
-            font-weight: 600;
-            font-size: 13px;
-            white-space: nowrap;
-            cursor: pointer;
-            flex: 1;
-            text-align: center;
-        }
-        .tab.active {
-            background: var(--accent);
-            color: #ffffff;
-        }
-        .plan-card {
-            background: var(--card-bg);
-            border-radius: 12px;
-            padding: 14px 16px;
-            margin-bottom: 12px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border: 1px solid rgba(255,255,255,0.05);
-        }
-        .plan-title {
-            font-size: 16px;
-            font-weight: bold;
-            margin-bottom: 4px;
-        }
-        .plan-per {
-            font-size: 12px;
-            color: var(--hint-color);
-        }
-        .plan-right {
-            text-align: right;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-        .price {
-            font-size: 16px;
-            font-weight: bold;
-            color: var(--green);
-        }
-        .buy-btn {
-            background: var(--accent);
-            color: white;
-            border: none;
-            padding: 9px 16px;
-            border-radius: 8px;
-            font-weight: bold;
-            font-size: 14px;
-            cursor: pointer;
-        }
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.8);
-            justify-content: center;
-            align-items: center;
-            padding: 16px;
-            z-index: 100;
-        }
-        .modal {
-            background: var(--card-bg);
-            padding: 20px;
-            border-radius: 16px;
-            width: 100%;
-            max-width: 360px;
-            border: 1px solid rgba(255,255,255,0.15);
-            box-sizing: border-box;
-        }
-        .modal h3 {
-            margin-top: 0;
-            color: var(--accent);
-        }
-        .phone-box {
-            background: rgba(0,0,0,0.35);
-            padding: 12px;
-            border-radius: 8px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin: 10px 0 14px 0;
-            font-size: 17px;
-            font-weight: bold;
-            letter-spacing: 1px;
-        }
-        .copy-btn {
-            background: #374151;
-            color: white;
-            border: none;
-            padding: 6px 10px;
-            border-radius: 6px;
-            font-size: 12px;
-            cursor: pointer;
-        }
-        .receipt-group {
-            margin-top: 12px;
-            text-align: left;
-        }
-        .receipt-label {
-            display: block;
-            font-size: 13px;
-            color: var(--hint-color);
-            margin-bottom: 6px;
-        }
-        .receipt-input {
-            width: 100%;
-            padding: 11px 12px;
-            border-radius: 8px;
-            border: 1px solid rgba(255,255,255,0.25);
-            background: rgba(0,0,0,0.35);
-            color: var(--text-color);
-            font-size: 14px;
-            box-sizing: border-box;
-            outline: none;
-        }
-        .receipt-input:focus {
-            border-color: var(--accent);
-        }
-        .error-msg {
-            color: var(--red);
-            font-size: 12px;
-            margin-top: 6px;
-            display: none;
-        }
-        .modal-actions {
-            display: flex;
-            gap: 10px;
-            margin-top: 18px;
-        }
-        .confirm-btn {
-            flex: 2;
-            background: var(--green);
-            color: white;
-            border: none;
-            padding: 12px;
-            border-radius: 8px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-        .cancel-btn {
-            flex: 1;
-            background: #4b5563;
-            color: white;
-            border: none;
-            padding: 12px;
-            border-radius: 8px;
-            cursor: pointer;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zaknaz Server Store</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; padding: 14px; background: #f3f6fb; color: #111827; padding-bottom: 40px; }
+    
+    /* Header & Language Toggle */
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .brand { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 800; color: #0b5ed7; }
+    .lang-switch { display: flex; background: #e5e7eb; border-radius: 20px; padding: 2px; }
+    .lang-btn { border: none; background: transparent; padding: 5px 12px; border-radius: 18px; font-size: 12px; font-weight: 700; cursor: pointer; color: #374151; }
+    .lang-btn.active { background: #0b5ed7; color: #fff; }
+
+    /* Box Cards (Check & Refresh) */
+    .box { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 14px; margin-bottom: 14px; }
+    .box-title { font-size: 14px; font-weight: 700; margin-bottom: 4px; color: #111827; }
+    .box-desc { font-size: 12px; color: #6b7280; margin-bottom: 10px; line-height: 1.4; }
+    .input-row { display: flex; gap: 8px; }
+    .input-row input { flex: 1; padding: 10px 12px; border: 1.5px solid #d1d5db; border-radius: 10px; font-size: 14px; outline: none; }
+    .input-row input:focus { border-color: #0b5ed7; }
+    .small-btn { background: #0b5ed7; color: #fff; border: none; padding: 0 16px; border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer; white-space: nowrap; }
+    .check-result { margin-top: 8px; font-size: 12px; font-weight: 600; display: none; padding: 8px; border-radius: 8px; }
+
+    /* Service Tabs */
+    .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px; }
+    .tab { padding: 8px 16px; border-radius: 20px; border: 1px solid #d1d5db; background: #fff; font-weight: 600; font-size: 13px; white-space: nowrap; cursor: pointer; }
+    .tab.active { background: #0b5ed7; color: #fff; border-color: #0b5ed7; }
+
+    .title { font-size: 20px; font-weight: 800; margin: 4px 0; }
+    .subtitle { font-size: 13px; color: #6b7280; margin-bottom: 12px; }
+
+    /* Plan Grid */
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .card { background: #fff; border: 2px solid #e5e7eb; border-radius: 14px; padding: 14px; cursor: pointer; position: relative; }
+    .card.selected { border-color: #0b5ed7; background: #eff6ff; }
+    .check-circle { position: absolute; top: 10px; right: 10px; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid #cbd5e1; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #fff; }
+    .card.selected .check-circle { background: #0b5ed7; border-color: #0b5ed7; }
+    .card .plan { font-size: 13px; font-weight: 600; color: #374151; }
+    .card .price { font-size: 19px; font-weight: 800; margin: 6px 0 2px; color: #111827; }
+    .card .note { font-size: 11px; color: #6b7280; }
+
+    .buy-btn { width: 100%; background: #0b5ed7; color: #fff; border: none; padding: 14px; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; margin-bottom: 16px; }
+
+    /* Bottom Sheet Modal (Step 1 & Step 2) */
+    .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 50; align-items: flex-end; }
+    .overlay.open { display: flex; }
+    .modal { background: #fff; width: 100%; border-radius: 22px 22px 0 0; padding: 20px; animation: slideUp 0.2s ease-out; }
+    @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
+    .step-badge { font-size: 11px; font-weight: 700; color: #6b7280; text-transform: uppercase; }
+    .modal-title { font-size: 17px; font-weight: 800; margin-top: 3px; }
+    .close-btn { background: #f3f4f6; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 16px; cursor: pointer; }
+    label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+    .modal input { width: 100%; padding: 12px; border: 1.5px solid #d1d5db; border-radius: 10px; font-size: 15px; outline: none; margin-bottom: 6px; }
+    .modal input:focus { border-color: #0b5ed7; }
+    .hint { font-size: 12px; color: #6b7280; margin-bottom: 14px; line-height: 1.4; }
+    .pay-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 12px; font-size: 13px; margin-bottom: 12px; line-height: 1.5; }
+    .error { color: #dc2626; font-size: 12px; font-weight: 600; margin-bottom: 10px; display: none; }
+    .back-link { background: none; border: none; color: #0b5ed7; font-size: 13px; font-weight: 700; cursor: pointer; padding: 0; margin-bottom: 10px; }
+  </style>
 </head>
 <body>
 
-    <div class="top-bar">
-        <h2>Zaknaz Server Store</h2>
-        <button class="lang-btn" onclick="toggleLang()" id="langBtn">English</button>
+  <!-- Header -->
+  <div class="header">
+    <div class="brand">⚡ ZAKNAZ STORE</div>
+    <div class="lang-switch">
+      <button class="lang-btn active" id="btnEn" onclick="setLang('en')">English</button>
+      <button class="lang-btn" id="btnAm" onclick="setLang('am')">አማርኛ</button>
     </div>
+  </div>
 
-    <div class="tabs" id="tabsContainer"></div>
-    <div id="plansContainer"></div>
+  <!-- 1. Check Receiver Serial -->
+  <div class="box">
+    <div class="box-title" id="txtCheckTitle">Check what your receiver can get</div>
+    <div class="input-row">
+      <input type="text" id="checkSerialInput" maxlength="12" inputmode="numeric" placeholder="Receiver serial (12 digits)" />
+      <button class="small-btn" onclick="checkReceiver()">🔍 Search</button>
+    </div>
+    <div class="check-result" id="checkResult"></div>
+  </div>
 
-    <div class="modal-overlay" id="paymentModal">
-        <div class="modal">
-            <h3 id="modalTitle">ክፍያ ይፈጽሙ</h3>
-            <p id="modalSummary" style="font-size: 14px; line-height: 1.5; margin-bottom: 10px;"></p>
-            
-            <div style="font-size: 13px; color: var(--hint-color);" id="payInstruction">1. በቴሌብር (Telebirr) ከዚህ በታች ባለው ቁጥር ይላኩ፦</div>
-            <div class="phone-box">
-                <span id="phoneDisplay">0933597487</span>
-                <button class="copy-btn" onclick="copyPhone()" id="copyBtn">ኮፒ</button>
-            </div>
+  <!-- 2. Service Tabs -->
+  <div class="tabs" id="serviceTabs"></div>
 
-            <div class="receipt-group">
-                <label class="receipt-label" for="receiptInput" id="receiptLabel">2. የቴሌብር ደረሰኝ ቁጥር (Transaction ID) ወይም SMS እዚህ ያስገቡ፦</label>
-                <input type="text" id="receiptInput" class="receipt-input" placeholder="ለምሳሌ: BGH892KL01">
-                <div class="error-msg" id="errorMsg">እባክዎ መጀመሪያ የክፍያ ደረሰኝ ቁጥር ያስገቡ!</div>
-            </div>
+  <div class="title" id="serviceTitle">Gseek (Red) Server</div>
+  <div class="subtitle" id="serviceDesc">Activated on your receiver serial number.</div>
 
-            <div class="modal-actions">
-                <button class="cancel-btn" onclick="closeModal()" id="cancelBtn">ተመለስ</button>
-                <button class="confirm-btn" onclick="confirmOrder()" id="confirmBtn">ከፍያለሁ (ትዕዛዝ ላክ)</button>
-            </div>
+  <!-- 3. Plans Grid -->
+  <div class="grid" id="planGrid"></div>
+
+  <button class="buy-btn" id="openModalBtn" onclick="openCheckout()">Buy 3 Months · from 790 ETB</button>
+
+  <!-- 4. Refresh Gseek Box -->
+  <div class="box">
+    <div class="box-title" id="txtRefreshTitle">🔄 Gseek not working? Refresh it</div>
+    <div class="box-desc" id="txtRefreshDesc">For receivers with a Gseek package whose channels don't open. First turn on the receiver and switch to a Gseek channel.</div>
+    <div class="input-row">
+      <input type="text" id="refreshSerialInput" maxlength="12" inputmode="numeric" placeholder="Receiver serial number" />
+      <button class="small-btn" onclick="requestRefresh()">Refresh</button>
+    </div>
+  </div>
+
+  <!-- Checkout Modal (Step 1 of 2 & Step 2 of 2) -->
+  <div class="overlay" id="checkoutOverlay">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <div class="step-badge" id="stepBadge">STEP 1 OF 2 · DETAILS</div>
+          <div class="modal-title" id="modalSummary">Gseek (Red) · 3 Months — 790 ETB</div>
         </div>
+        <button class="close-btn" onclick="closeCheckout()">✕</button>
+      </div>
+
+      <!-- STEP 1: Serial Number -->
+      <div id="step1Box">
+        <label for="serialInput" id="lblSerial">Receiver serial number</label>
+        <input type="text" id="serialInput" maxlength="12" inputmode="numeric" placeholder="263150392551" />
+        <div class="hint" id="txtSerialHint">
+          It's the 12-digit number before the dash (-) on the <b>About STB</b> screen.
+        </div>
+        <div class="error" id="errorStep1"></div>
+        <button class="buy-btn" style="margin-bottom:0;" onclick="goToStep2()" id="btnContinue">Continue to payment</button>
+      </div>
+
+      <!-- STEP 2: Payment & Receipt -->
+      <div id="step2Box" style="display:none;">
+        <button class="back-link" id="btnBackStep1" onclick="backToStep1()">← Back to serial number</button>
+        <div class="pay-box">
+          📲 <b>Telebirr / ቴሌብር፦</b> <code>09XXXXXXXX</code> (<b>የአንተ ስም</b>)<br/>
+          <span id="txtPayInst">ክፍያውን ከፈጸሙ በኋላ የቴሌብር ደረሰኝ ቁጥሩን (Transaction ID) ከታች ያስገቡ።</span>
+        </div>
+
+        <label for="receiptInput" id="lblReceipt">Telebirr Receipt / Transaction ID</label>
+        <input type="text" id="receiptInput" placeholder="ለምሳሌ: BJK489201X" />
+        <div class="error" id="errorStep2"></div>
+        <button class="buy-btn" style="margin-bottom:0;" onclick="submitOrder()" id="btnSubmit">Confirm & Submit Order</button>
+      </div>
     </div>
+  </div>
 
-    <script>
-        const tg = window.Telegram ? window.Telegram.WebApp : null;
-        if (tg) tg.expand();
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.expand();
 
-        const PAYMENT_PHONE = "0933597487";
-        const DATA = {
-            Gseek: {
-                en: "Gseek (Red) Server",
-                am: "Gseek (ቀዩ) ሰርቨር",
-                plans: [
-                    { labelEn: "1 Month", labelAm: "1 ወር", price: 450, per: 450 },
-                    { labelEn: "3 Months", labelAm: "3 ወር", price: 940, per: 313 },
-                    { labelEn: "6 Months", labelAm: "6 ወር", price: 1680, per: 280 },
-                    { labelEn: "1 Year", labelAm: "1 ዓመት", price: 3090, per: 258 },
-                ],
-            },
-            "24H Sport": {
-                en: "24H Sport Code",
-                am: "24H ስፖርት ኮድ",
-                plans: [
-                    { labelEn: "3 Months", labelAm: "3 ወር", price: 500, per: 167 },
-                    { labelEn: "6 Months", labelAm: "6 ወር", price: 750, per: 125 },
-                    { labelEn: "1 Year", labelAm: "1 ዓመት", price: 1250, per: 104 },
-                ],
-            },
-            "VIP ሰርቨር": {
-                en: "VIP Server",
-                am: "VIP ሰርቨር",
-                plans: [
-                    { labelEn: "VIP 1 · 3M", labelAm: "VIP 1 · 3 ወር", price: 2550, per: 850 },
-                    { labelEn: "VIP 2 · 3M", labelAm: "VIP 2 · 3 ወር", price: 2940, per: 980 },
-                ],
-            },
+    let lang = "en";
+
+    const CATALOG = [
+      {
+        id: "gseek",
+        tabEn: "Gseek",
+        tabAm: "Gseek",
+        nameEn: "Gseek (Red) Server",
+        nameAm: "51.5°E Gseek (ቀይ) ሰርቨር",
+        descEn: "Activated on your receiver serial number.",
+        descAm: "በዲኮደርዎ ሴሪያል ቁጥር የሚከፈት።",
+        needsSerial: true,
+        plans: [
+          { labelEn: "1 Month", labelAm: "1 ወር", price: 300, note: "300 ETB / month" },
+          { labelEn: "3 Months", labelAm: "3 ወር", price: 790, note: "263 ETB / month" },
+          { labelEn: "6 Months", labelAm: "6 ወር", price: 1530, note: "255 ETB / month" },
+          { labelEn: "1 Year", labelAm: "1 ዓመት", price: 2940, note: "245 ETB / month" }
+        ]
+      },
+      {
+        id: "sport24",
+        tabEn: "24H Sport Code",
+        tabAm: "24H Sport Code",
+        nameEn: "24H Sport Code",
+        nameAm: "24H Sport Code (የስፖርት ኮድ)",
+        descEn: "Instant sport activation code.",
+        descAm: "ፈጣን የስፖርት ቻናሎች መክፈቻ ኮድ።",
+        needsSerial: false,
+        plans: [
+          { labelEn: "3 Months", labelAm: "3 ወር", price: 650, note: "Sport Code" },
+          { labelEn: "6 Months", labelAm: "6 ወር", price: 1100, note: "Sport Code" },
+          { labelEn: "1 Year", labelAm: "1 ዓመት", price: 1950, note: "Sport Code" }
+        ]
+      },
+      {
+        id: "vip",
+        tabEn: "VIP Server",
+        tabAm: "VIP ሰርቨር",
+        nameEn: "VIP Server (Forever / Funcam)",
+        nameAm: "VIP ሰርቨር (Forever / Funcam)",
+        descEn: "VIP 1 & VIP 2 + Apollo5 activated via receiver serial.",
+        descAm: "በሪሲቨርዎ ሴሪያል ቁጥር የሚሞላ VIP ሰርቨር።",
+        needsSerial: true,
+        plans: [
+          { labelEn: "VIP 1 · 3 Months", labelAm: "VIP 1 · 3 ወር", price: 2550, note: "Forever / Funcam" },
+          { labelEn: "VIP 1 · 6 Months", labelAm: "VIP 1 · 6 ወር", price: 4320, note: "Forever / Funcam" },
+          { labelEn: "VIP 1 · 1 Year", labelAm: "VIP 1 · 1 ዓመት", price: 7840, note: "Forever / Funcam" },
+          { labelEn: "VIP 2 · 3 Months", labelAm: "VIP 2 · 3 ወር", price: 2940, note: "Apollo5 + VIP" },
+          { labelEn: "VIP 2 · 1 Year", labelAm: "VIP 2 · 1 ዓመት", price: 9020, note: "Apollo5 + VIP" }
+        ]
+      },
+      {
+        id: "iptv",
+        tabEn: "IPTV",
+        tabAm: "IPTV",
+        nameEn: "IPTV & Apollo Server",
+        nameAm: "IPTV እና Apollo ሰርቨር",
+        descEn: "Code sent directly to your Telegram.",
+        descAm: "ኮዱ በቀጥታ በቴሌግራም ይላክልዎታል።",
+        needsSerial: false,
+        plans: [
+          { labelEn: "Apollo 1 Month", labelAm: "Apollo 1 ወር", price: 200, note: "Stream Service" },
+          { labelEn: "Apollo 3 Months", labelAm: "Apollo 3 ወር", price: 450, note: "Stream Service" },
+          { labelEn: "Apollo 1 Year", labelAm: "Apollo 1 ዓመት", price: 1230, note: "Stream Service" },
+          { labelEn: "ETV PRO Receiver 15M", labelAm: "ETV PRO Receiver 15 ወር", price: 900, note: "15 Months" },
+          { labelEn: "ETV PRO Android 15M", labelAm: "ETV PRO Android 15 ወር", price: 1500, note: "15 Months" }
+        ]
+      }
+    ];
+
+    let selectedService = CATALOG[0];
+    let selectedPlan = CATALOG[0].plans[1];
+
+    function setLang(newLang) {
+      lang = newLang;
+      document.getElementById("btnEn").classList.toggle("active", lang === "en");
+      document.getElementById("btnAm").classList.toggle("active", lang === "am");
+
+      document.getElementById("txtCheckTitle").innerText =
+        lang === "en" ? "Check what your receiver can get" : "ዲኮደርዎ የሚቀበለውን ሰርቨር ይፈትሹ";
+      document.getElementById("txtRefreshTitle").innerText =
+        lang === "en" ? "🔄 Gseek not working? Refresh it" : "🔄 Gseek ካልሰራ Refresh ያድርጉ";
+      document.getElementById("txtRefreshDesc").innerText =
+        lang === "en"
+          ? "For receivers with a Gseek package whose channels don't open. First turn on the receiver and switch to a Gseek channel."
+          : "የ Gseek ፓኬጅ እያለዎት ቻናል ካልከፈተ ሪሲቨሩን ከፍተው Gseek ቻናል ላይ በማድረግ Refresh ይጫኑ።";
+      document.getElementById("lblSerial").innerText =
+        lang === "en" ? "Receiver serial number" : "የዲኮደር ሴሪያል ቁጥር (Receiver serial)";
+      document.getElementById("txtSerialHint").innerHTML =
+        lang === "en"
+          ? "It's the 12-digit number before the dash (-) on the <b>About STB</b> screen."
+          : "በሪሲቨርዎ <b>About STB</b> ውስጥ ከሰረዙ (-) በፊት ያለውን <b>12 አሃዝ ቁጥር</b> ያስገቡ።";
+      document.getElementById("btnContinue").innerText =
+        lang === "en" ? "Continue to payment" : "ወደ ክፍያ ቀጥል";
+
+      renderTabs();
+      renderPlans();
+    }
+
+    function checkReceiver() {
+      const val = document.getElementById("checkSerialInput").value.trim();
+      const res = document.getElementById("checkResult");
+      res.style.display = "block";
+      if (!/^\d{12}$/.test(val)) {
+        res.style.background = "#fee2e2";
+        res.style.color = "#b91c1c";
+        res.innerText = lang === "en"
+          ? "⚠️ Please enter a valid 12-digit receiver serial number."
+          : "⚠️ እባክዎ ትክክለኛ 12 አሃዝ የሪሲቨር ሴሪያል ቁጥር ያስገቡ።";
+      } else {
+        res.style.background = "#dcfce7";
+        res.style.color = "#15803d";
+        res.innerText = lang === "en"
+          ? `✅ Serial ${val} is valid! Supports Gseek (Red) & VIP Servers.`
+          : `✅ ሴሪያል ቁጥር ${val} ትክክል ነው! Gseek (ቀይ) እና VIP ሰርቨሮችን ይቀበላል።`;
+        document.getElementById("serialInput").value = val;
+      }
+    }
+
+    function requestRefresh() {
+      const val = document.getElementById("refreshSerialInput").value.trim();
+      if (!/^\d{12}$/.test(val)) {
+        alert(lang === "en"
+          ? "Please enter a valid 12-digit receiver serial number to refresh."
+          : "እባክዎ ለ Refresh ትክክለኛ 12 አሃዝ የዲኮደር ሴሪያል ቁጥር ያስገቡ።");
+        return;
+      }
+      tg.sendData(JSON.stringify({
+        type: "refresh",
+        serial: val
+      }));
+    }
+
+    function renderTabs() {
+      const container = document.getElementById("serviceTabs");
+      container.innerHTML = "";
+      CATALOG.forEach(srv => {
+        const btn = document.createElement("button");
+        btn.className = "tab" + (srv.id === selectedService.id ? " active" : "");
+        btn.innerText = lang === "en" ? srv.tabEn : srv.tabAm;
+        btn.onclick = () => {
+          selectedService = srv;
+          selectedPlan = srv.plans[0];
+          renderTabs();
+          renderPlans();
         };
+        container.appendChild(btn);
+      });
+    }
 
-        let lang = "am";
-        let activeCategory = "Gseek";
-        let selectedOrder = null;
+    function renderPlans() {
+      document.getElementById("serviceTitle").innerText = lang === "en" ? selectedService.nameEn : selectedService.nameAm;
+      document.getElementById("serviceDesc").innerText = lang === "en" ? selectedService.descEn : selectedService.descAm;
 
-        function render() {
-            document.getElementById("langBtn").innerText = lang === "am" ? "English" : "አማርኛ";
-            
-            const tabsContainer = document.getElementById("tabsContainer");
-            tabsContainer.innerHTML = "";
-            Object.keys(DATA).forEach(key => {
-                const btn = document.createElement("button");
-                btn.className = `tab ${activeCategory === key ? "active" : ""}`;
-                btn.innerText = lang === "am" ? DATA[key].am : DATA[key].en;
-                btn.onclick = () => {
-                    activeCategory = key;
-                    render();
-                };
-                tabsContainer.appendChild(btn);
-            });
+      const grid = document.getElementById("planGrid");
+      grid.innerHTML = "";
+      selectedService.plans.forEach(plan => {
+        const isSel = plan.labelEn === selectedPlan.labelEn;
+        const card = document.createElement("div");
+        card.className = "card" + (isSel ? " selected" : "");
+        card.innerHTML = `
+          <div class="check-circle">${isSel ? "✓" : ""}</div>
+          <div class="plan">${lang === "en" ? plan.labelEn : plan.labelAm}</div>
+          <div class="price"><span style="font-size:12px;font-weight:500;">from</span> ${plan.price.toLocaleString()} <span style="font-size:12px;">ETB</span></div>
+          <div class="note">${plan.note}</div>
+        `;
+        card.onclick = () => {
+          selectedPlan = plan;
+          renderPlans();
+        };
+        grid.appendChild(card);
+      });
 
-            const plansContainer = document.getElementById("plansContainer");
-            plansContainer.innerHTML = "";
-            const categoryData = DATA[activeCategory];
+      const pLabel = lang === "en" ? selectedPlan.labelEn : selectedPlan.labelAm;
+      document.getElementById("openModalBtn").innerText =
+        lang === "en"
+          ? `Buy ${pLabel} · from ${selectedPlan.price.toLocaleString()} ETB`
+          : `${pLabel} ይግዙ · ${selectedPlan.price.toLocaleString()} ብር`;
+    }
 
-            categoryData.plans.forEach(plan => {
-                const card = document.createElement("div");
-                card.className = "plan-card";
+    function openCheckout() {
+      const sName = lang === "en" ? selectedService.nameEn : selectedService.nameAm;
+      const pLabel = lang === "en" ? selectedPlan.labelEn : selectedPlan.labelAm;
+      document.getElementById("modalSummary").innerText = `${sName} · ${pLabel} — ${selectedPlan.price} ETB`;
+      document.getElementById("errorStep1").style.display = "none";
+      document.getElementById("errorStep2").style.display = "none";
 
-                const title = lang === "am" ? plan.labelAm : plan.labelEn;
-                const perText = lang === "am" ? `በወር ${plan.per} ብር` : `${plan.per} ETB / month`;
-                const priceText = lang === "am" ? `${plan.price} ብር` : `${plan.price} ETB`;
-                const btnText = lang === "am" ? "ይግዙ" : "Buy";
+      if (selectedService.needsSerial) {
+        document.getElementById("stepBadge").innerText = "STEP 1 OF 2 · DETAILS";
+        document.getElementById("step1Box").style.display = "block";
+        document.getElementById("step2Box").style.display = "none";
+        document.getElementById("btnBackStep1").style.display = "inline-block";
+      } else {
+        document.getElementById("stepBadge").innerText = "PAYMENT DETAILS";
+        document.getElementById("step1Box").style.display = "none";
+        document.getElementById("step2Box").style.display = "block";
+        document.getElementById("btnBackStep1").style.display = "none";
+      }
+      document.getElementById("checkoutOverlay").classList.add("open");
+    }
 
-                card.innerHTML = `
-                    <div>
-                        <div class="plan-title">${title}</div>
-                        <div class="plan-per">${perText}</div>
-                    </div>
-                    <div class="plan-right">
-                        <div class="price">${priceText}</div>
-                        <button class="buy-btn">${btnText}</button>
-                    </div>
-                `;
+    function goToStep2() {
+      const serial = document.getElementById("serialInput").value.trim();
+      const err = document.getElementById("errorStep1");
+      if (!/^\d{12}$/.test(serial)) {
+        err.innerText = lang === "en"
+          ? "⚠️ Please enter a valid 12-digit receiver serial number!"
+          : "⚠️ እባክዎ ትክክለኛ 12 አሃዝ የዲኮደር Serial Number ያስገቡ!";
+        err.style.display = "block";
+        return;
+      }
+      err.style.display = "none";
+      document.getElementById("stepBadge").innerText = "STEP 2 OF 2 · PAYMENT";
+      document.getElementById("step1Box").style.display = "none";
+      document.getElementById("step2Box").style.display = "block";
+    }
 
-                card.querySelector(".buy-btn").onclick = () => openPaymentModal(categoryData, plan);
-                plansContainer.appendChild(card);
-            });
-        }
+    function backToStep1() {
+      document.getElementById("stepBadge").innerText = "STEP 1 OF 2 · DETAILS";
+      document.getElementById("step2Box").style.display = "none";
+      document.getElementById("step1Box").style.display = "block";
+    }
 
-        function toggleLang() {
-            lang = lang === "am" ? "en" : "am";
-            render();
-        }
+    function closeCheckout() {
+      document.getElementById("checkoutOverlay").classList.remove("open");
+    }
 
-        function openPaymentModal(category, plan) {
-            selectedOrder = {
-                service: lang === "am" ? category.am : category.en,
-                plan: lang === "am" ? plan.labelAm : plan.labelEn,
-                price: plan.price,
-                phone: PAYMENT_PHONE
-            };
+    function submitOrder() {
+      const serial = document.getElementById("serialInput").value.trim();
+      const receipt = document.getElementById("receiptInput").value.trim();
+      const err = document.getElementById("errorStep2");
 
-            document.getElementById("receiptInput").value = "";
-            document.getElementById("errorMsg").style.display = "none";
+      if (receipt.length < 4) {
+        err.innerText = lang === "en"
+          ? "⚠️ Please enter your Telebirr receipt / transaction ID!"
+          : "⚠️ እባክዎ የቴሌብር ደረሰኝ ቁጥር ያስገቡ!";
+        err.style.display = "block";
+        return;
+      }
 
-            document.getElementById("modalTitle").innerText = lang === "am" ? "ክፍያ ይፈጽሙ" : "Complete Payment";
-            document.getElementById("modalSummary").innerHTML = lang === "am"
-                ? `የመረጡት፦ <b>${selectedOrder.service} (${selectedOrder.plan})</b><br>የሚከፈል መጠን፦ <b>${selectedOrder.price} ብር</b>`
-                : `Selected: <b>${selectedOrder.service} (${selectedOrder.plan})</b><br>Amount: <b>${selectedOrder.price} ETB</b>`;
-            
-            document.getElementById("payInstruction").innerText = lang === "am"
-                ? "1. በቴሌብር (Telebirr) ከዚህ በታች ባለው ቁጥር ይላኩ፦"
-                : "1. Send via Telebirr to the number below:";
+      tg.sendData(JSON.stringify({
+        type: "order",
+        service: selectedService.nameEn,
+        plan: selectedPlan.labelEn,
+        price: selectedPlan.price,
+        serial: selectedService.needsSerial ? serial : "Not Required (Code)",
+        receipt: receipt
+      }));
+    }
 
-            document.getElementById("receiptLabel").innerText = lang === "am"
-                ? "2. የቴሌብር ደረሰኝ ቁጥር (Transaction ID) እዚህ ያስገቡ፦"
-                : "2. Enter Telebirr Transaction ID / Receipt Number:";
-
-            document.getElementById("receiptInput").placeholder = lang === "am"
-                ? "ለምሳሌ: BGH892KL01"
-                : "e.g., BGH892KL01";
-
-            document.getElementById("errorMsg").innerText = lang === "am"
-                ? "እባክዎ መጀመሪያ የክፍያ ደረሰኝ ቁጥር ያስገቡ!"
-                : "Please enter the payment receipt number first!";
-            
-            document.getElementById("cancelBtn").innerText = lang === "am" ? "ተመለስ" : "Back";
-            document.getElementById("confirmBtn").innerText = lang === "am" ? "ከፍያለሁ (ትዕዛዝ ላክ)" : "I Have Paid (Submit)";
-            document.getElementById("copyBtn").innerText = lang === "am" ? "ኮፒ" : "Copy";
-
-            document.getElementById("paymentModal").style.display = "flex";
-        }
-
-        function closeModal() {
-            document.getElementById("paymentModal").style.display = "none";
-        }
-
-        function copyPhone() {
-            navigator.clipboard.writeText(PAYMENT_PHONE);
-            document.getElementById("copyBtn").innerText = lang === "am" ? "ተቀድቷል!" : "Copied!";
-            setTimeout(() => {
-                document.getElementById("copyBtn").innerText = lang === "am" ? "ኮፒ" : "Copy";
-            }, 2000);
-        }
-
-        function confirmOrder() {
-            if (!selectedOrder) return;
-            const receipt = document.getElementById("receiptInput").value.trim();
-            
-            if (!receipt) {
-                document.getElementById("errorMsg").style.display = "block";
-                document.getElementById("receiptInput").focus();
-                return;
-            }
-
-            document.getElementById("errorMsg").style.display = "none";
-            selectedOrder.receipt = receipt;
-
-            if (tg) {
-                tg.sendData(JSON.stringify(selectedOrder));
-            } else {
-                alert("Order submitted: " + JSON.stringify(selectedOrder));
-            }
-        }
-
-        render();
-    </script>
+    renderTabs();
+    renderPlans();
+  </script>
 </body>
 </html>
