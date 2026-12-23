@@ -297,8 +297,8 @@
         plans: [
           { labelEn: "1 Month", labelAm: "1 ወር", price: 500, note: "500 ETB / month" },
           { labelEn: "3 Months", labelAm: "3 ወር", price: 1200, note: "400 ETB / month" },
-          { labelEn: "6 Months", labelAm: "6 ወር", price: 1680, note: "280 ETB / month" },
-          { labelEn: "1 Year", labelAm: "1 ዓመት", price: 3090, note: "258 ETB / month" }
+          { labelEn: "6 Months", labelAm: "6 ወር", price: 1730, note: "288 ETB / month" },
+          { labelEn: "1 Year", labelAm: "1 ዓመት", price: 3140, note: "262 ETB / month" }
         ]
       },
       {
@@ -311,9 +311,9 @@
         descAm: "በዲኮደርዎ ሴሪያል ቁጥር የሚከፈት የስፖርት አገልግሎት።",
         needsSerial: true,
         plans: [
-          { labelEn: "3 Months", labelAm: "3 ወር", price: 750, note: "Sport Package" },
-          { labelEn: "6 Months", labelAm: "6 ወር", price: 1100, note: "Sport Package" },
-          { labelEn: "1 Year", labelAm: "1 ዓመት", price: 1950, note: "Sport Package" }
+          { labelEn: "3 Months", labelAm: "3 ወር", price: 800, note: "Sport Package" },
+          { labelEn: "6 Months", labelAm: "6 ወር", price: 1250, note: "Sport Package" },
+          { labelEn: "1 Year", labelAm: "1 ዓመት", price: 2100, note: "Sport Package" }
         ]
       },
       {
@@ -326,11 +326,11 @@
         descAm: "በሪሲቨርዎ ሴሪያል ቁጥር የሚሞላ VIP ሰርቨር።",
         needsSerial: true,
         plans: [
-          { labelEn: "VIP 1 · 3 Months", labelAm: "VIP 1 · 3 ወር", price: 2750, note: "Forever / Funcam" },
-          { labelEn: "VIP 1 · 6 Months", labelAm: "VIP 1 · 6 ወር", price: 4420, note: "Forever / Funcam" },
-          { labelEn: "VIP 1 · 1 Year", labelAm: "VIP 1 · 1 ዓመት", price: 7940, note: "Forever / Funcam" },
-          { labelEn: "VIP 2 · 3 Months", labelAm: "VIP 2 · 3 ወር", price: 3140, note: "Apollo5 + VIP" },
-          { labelEn: "VIP 2 · 1 Year", labelAm: "VIP 2 · 1 ዓመት", price: 9120, note: "Apollo5 + VIP" }
+          { labelEn: "VIP 1 · 3 Months", labelAm: "VIP 1 · 3 ወር", price: 2700, note: "Forever / Funcam" },
+          { labelEn: "VIP 1 · 6 Months", labelAm: "VIP 1 · 6 ወር", price: 4470, note: "Forever / Funcam" },
+          { labelEn: "VIP 1 · 1 Year", labelAm: "VIP 1 · 1 ዓመት", price: 7990, note: "Forever / Funcam" },
+          { labelEn: "VIP 2 · 3 Months", labelAm: "VIP 2 · 3 ወር", price: 3090, note: "Apollo5 + VIP" },
+          { labelEn: "VIP 2 · 1 Year", labelAm: "VIP 2 · 1 ዓመት", price: 9170, note: "Apollo5 + VIP" }
         ]
       },
       {
@@ -343,11 +343,11 @@
         descAm: "ኮዱ በቀጥታ በቴሌግራም ይላክልዎታል።",
         needsSerial: false,
         plans: [
-          { labelEn: "Apollo 1 Month", labelAm: "Apollo 1 ወር", price: 300, note: "Stream Service" },
-          { labelEn: "Apollo 3 Months", labelAm: "Apollo 3 ወር", price: 650, note: "Stream Service" },
-          { labelEn: "Apollo 1 Year", labelAm: "Apollo 1 ዓመት", price: 1330, note: "Stream Service" },
-          { labelEn: "ETV PRO Receiver 15M", labelAm: "ETV PRO Receiver 15 ወር", price: 1000, note: "15 Months" },
-          { labelEn: "ETV PRO Android 15M", labelAm: "ETV PRO Android 15 ወር", price: 1600, note: "15 Months" }
+          { labelEn: "Apollo 1 Month", labelAm: "Apollo 1 ወር", price: 350, note: "Stream Service" },
+          { labelEn: "Apollo 3 Months", labelAm: "Apollo 3 ወር", price: 600, note: "Stream Service" },
+          { labelEn: "Apollo 1 Year", labelAm: "Apollo 1 ዓመት", price: 1380, note: "Stream Service" },
+          { labelEn: "ETV PRO Receiver 15M", labelAm: "ETV PRO Receiver 15 ወር", price: 1050, note: "15 Months" },
+          { labelEn: "ETV PRO Android 15M", labelAm: "ETV PRO Android 15 ወር", price: 1650, note: "15 Months" }
         ]
       }
     ];
@@ -438,8 +438,7 @@
           : "እባክዎ ለ Refresh ትክክለኛ 12 አሃዝ የዲኮደር ሴሪያል ቁጥር ያስገቡ።");
         return;
       }
-      const msg = `🔄 Gseek Refresh Request
-Serial: ${val}`;
+      const msg = `🔄 Gseek Refresh Request\nSerial: ${val}`;
       sendPayloadToBot({ type: "refresh", serial: val }, msg);
     }
 
@@ -552,14 +551,10 @@ Serial: ${val}`;
 
       const finalSerial = selectedService.needsSerial ? serial : "Not Required (Code)";
       const fallbackMsg =
-        `🛒 New Order (Zaknaz Store)
-` +
-        `Service: ${selectedService.nameEn} (${selectedPlan.labelEn})
-` +
-        `Price: ${selectedPlan.price} ETB
-` +
-        `Serial: ${finalSerial}
-` +
+        `🛒 New Order (Zaknaz Store)\n` +
+        `Service: ${selectedService.nameEn} (${selectedPlan.labelEn})\n` +
+        `Price: ${selectedPlan.price} ETB\n` +
+        `Serial: ${finalSerial}\n` +
         `Telebirr Receipt: ${receipt}`;
 
       sendPayloadToBot({
