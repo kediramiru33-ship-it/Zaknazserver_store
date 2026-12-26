@@ -8,7 +8,7 @@
   <style>
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { margin: 0; padding: 14px; background: #f3f6fb; color: #111827; padding-bottom: 40px; }
-    
+
     /* Header & Language Toggle */
     .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 6px; }
     .brand { display: flex; align-items: center; gap: 6px; font-size: 16px; font-weight: 800; color: #0b5ed7; }
@@ -38,12 +38,28 @@
     .input-row input { flex: 1; padding: 10px 12px; border: 1.5px solid #d1d5db; border-radius: 10px; font-size: 14px; outline: none; }
     .input-row input:focus { border-color: #0b5ed7; }
     .small-btn { background: #0b5ed7; color: #fff; border: none; padding: 0 16px; border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer; white-space: nowrap; }
-    .check-result { margin-top: 8px; font-size: 12px; font-weight: 600; display: none; padding: 8px; border-radius: 8px; }
+    .check-result { margin-top: 8px; font-size: 12px; font-weight: 600; display: none; padding: 8px; border-radius: 8px; line-height: 1.45; }
 
     /* Service Tabs */
     .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px; }
     .tab { padding: 8px 16px; border-radius: 20px; border: 1px solid #d1d5db; background: #fff; font-weight: 600; font-size: 13px; white-space: nowrap; cursor: pointer; }
     .tab.active { background: #0b5ed7; color: #fff; border-color: #0b5ed7; }
+
+    /* Funcam Tier Switch */
+    .tier-bar { display: none; gap: 8px; margin-bottom: 12px; }
+    .tier-bar.visible { display: flex; }
+    .tier-btn {
+      flex: 1;
+      padding: 9px 10px;
+      border-radius: 12px;
+      border: 1.5px solid #d1d5db;
+      background: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #374151;
+    }
+    .tier-btn.active { border-color: #0b5ed7; background: #eff6ff; color: #0b5ed7; }
 
     .title { font-size: 20px; font-weight: 800; margin: 4px 0; }
     .subtitle { font-size: 13px; color: #6b7280; margin-bottom: 12px; }
@@ -95,10 +111,10 @@
     .modal-title { font-size: 17px; font-weight: 800; margin-top: 3px; }
     .close-btn { background: #f3f4f6; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 16px; cursor: pointer; }
     label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
-    .modal input { width: 100%; padding: 12px; border: 1.5px solid #d1d5db; border-radius: 10px; font-size: 15px; outline: none; margin-bottom: 6px; }
-    .modal input:focus { border-color: #0b5ed7; }
+    .modal input, .modal select { width: 100%; padding: 12px; border: 1.5px solid #d1d5db; border-radius: 10px; font-size: 15px; outline: none; margin-bottom: 10px; background: #fff; }
+    .modal input:focus, .modal select:focus { border-color: #0b5ed7; }
     .hint { font-size: 12px; color: #6b7280; margin-bottom: 14px; line-height: 1.4; }
-    
+
     /* Highlighted Copyable Phone Box */
     .pay-box { background: #eff6ff; border: 1.5px solid #93c5fd; border-radius: 12px; padding: 12px; font-size: 13px; margin-bottom: 12px; line-height: 1.5; }
     .phone-copy-card {
@@ -131,9 +147,7 @@
       padding: 6px 10px;
       border-radius: 8px;
     }
-    .copy-badge.copied {
-      background: #16a34a;
-    }
+    .copy-badge.copied { background: #16a34a; }
 
     .error { color: #dc2626; font-size: 12px; font-weight: 600; margin-bottom: 10px; display: none; }
     .back-link { background: none; border: none; color: #0b5ed7; font-size: 13px; font-weight: 700; cursor: pointer; padding: 0; margin-bottom: 10px; }
@@ -166,13 +180,23 @@
   <!-- 2. Service Tabs -->
   <div class="tabs" id="serviceTabs"></div>
 
-  <div class="title" id="serviceTitle">Gseek (Red) Server</div>
+  <!-- Funcam Tier Selector -->
+  <div class="tier-bar" id="funcamTierBar">
+    <button type="button" class="tier-btn active" id="tierNormalBtn" onclick="setFuncamTier('normal_funcam')">
+      ⚪️ Normal Funcam
+    </button>
+    <button type="button" class="tier-btn" id="tierMigratedBtn" onclick="setFuncamTier('ethioshare_to_funcam')">
+      ⚫️ Ethioshare → Funcam
+    </button>
+  </div>
+
+  <div class="title" id="serviceTitle">Funcam Server</div>
   <div class="subtitle" id="serviceDesc">Activated on your receiver serial number.</div>
 
   <!-- 3. Plans Grid -->
   <div class="grid" id="planGrid"></div>
 
-  <button class="buy-btn" id="openModalBtn" onclick="openCheckout()">Buy 3 Months · from 1,200 ETB</button>
+  <button class="buy-btn" id="openModalBtn" onclick="openCheckout()">Buy 1 Month · from 450 ETB</button>
 
   <!-- 4. Refresh Gseek Box -->
   <div class="box">
@@ -199,18 +223,27 @@
       <div class="modal-head">
         <div>
           <div class="step-badge" id="stepBadge">STEP 1 OF 2 · DETAILS</div>
-          <div class="modal-title" id="modalSummary">Gseek (Red) · 3 Months — 1,200 ETB</div>
+          <div class="modal-title" id="modalSummary">Funcam Server · 1 Month — 450 ETB</div>
         </div>
         <button class="close-btn" onclick="closeCheckout()">✕</button>
       </div>
 
-      <!-- STEP 1: Serial Number -->
+      <!-- STEP 1: Serial Number & Funcam Type -->
       <div id="step1Box">
         <label for="serialInput" id="lblSerial">Receiver serial number</label>
-        <input type="text" id="serialInput" maxlength="12" inputmode="numeric" placeholder="263150392551" />
+        <input type="text" id="serialInput" maxlength="12" inputmode="numeric" placeholder="263150392551" oninput="syncFuncamTierFromSerial()" />
         <div class="hint" id="txtSerialHint">
           It's the 12-digit number before the dash (-) on the <b>About STB</b> screen.
         </div>
+
+        <div id="modalTierWrap" style="display:none;">
+          <label for="modalTierSelect" id="lblTier">Funcam Receiver Type</label>
+          <select id="modalTierSelect" onchange="setFuncamTier(this.value, true)">
+            <option value="normal_funcam">⚪️ Normal Funcam (450 / 900 / 1,650 / 3,000 ETB)</option>
+            <option value="ethioshare_to_funcam">⚫️ Ethioshare → Funcam (500 / 1,200 / 2,100 / 3,600 ETB)</option>
+          </select>
+        </div>
+
         <div class="error" id="errorStep1"></div>
         <button class="buy-btn" style="margin-bottom:0;" onclick="goToStep2()" id="btnContinue">Continue to payment</button>
       </div>
@@ -246,6 +279,17 @@
     }
 
     let lang = "en";
+    let funcamTier = "normal_funcam";
+
+    // ከEthioshare ወደ Funcam የተቀየሩ 12-digit Serial Numbers እዚህ ጨምር
+    const MIGRATED_ETHIOSHARE_SNS = new Set([
+      // "263150392551",
+    ]);
+
+    function detectFuncamTier(serial) {
+      const clean = (serial || "").trim();
+      return MIGRATED_ETHIOSHARE_SNS.has(clean) ? "ethioshare_to_funcam" : "normal_funcam";
+    }
 
     function openSupport(e) {
       if (e) e.preventDefault();
@@ -258,7 +302,6 @@
 
     function sendPayloadToBot(payloadObj, fallbackText) {
       const jsonStr = JSON.stringify(payloadObj);
-      // tg.sendData works ONLY when opened from a ReplyKeyboardButton
       if (tg && typeof tg.sendData === "function") {
         try {
           tg.sendData(jsonStr);
@@ -269,7 +312,6 @@
         openTelegramDirect(fallbackText);
       }
 
-      // Fallback: if Mini App did not close within 600ms (e.g. opened via Menu Button), forward directly to @zaknaz
       setTimeout(() => {
         openTelegramDirect(fallbackText);
       }, 600);
@@ -285,6 +327,37 @@
     }
 
     const CATALOG = [
+      {
+        id: "funcam",
+        tabEn: "Funcam",
+        tabAm: "Funcam",
+        nameEn: "Funcam Server",
+        nameAm: "Funcam ሰርቨር",
+        descEn: "Normal Funcam vs migrated from Ethioshare.",
+        descAm: "ኖርማል Funcam እና ከEthioshare የተቀየሩ ሪሲቨሮች።",
+        needsSerial: true,
+        supportsTier: true,
+        plansByTier: {
+          normal_funcam: [
+            { labelEn: "1 Month", labelAm: "1 ወር", price: 450, note: "Normal Funcam" },
+            { labelEn: "3 Months", labelAm: "3 ወር", price: 900, note: "Normal Funcam" },
+            { labelEn: "6 Months", labelAm: "6 ወር", price: 1650, note: "Normal Funcam" },
+            { labelEn: "12 Months", labelAm: "12 ወር", price: 3000, note: "Normal Funcam" }
+          ],
+          ethioshare_to_funcam: [
+            { labelEn: "1 Month", labelAm: "1 ወር", price: 500, note: "From Ethioshare" },
+            { labelEn: "3 Months", labelAm: "3 ወር", price: 1200, note: "From Ethioshare" },
+            { labelEn: "6 Months", labelAm: "6 ወር", price: 2100, note: "From Ethioshare" },
+            { labelEn: "12 Months", labelAm: "12 ወር", price: 3600, note: "From Ethioshare" }
+          ]
+        },
+        plans: [
+          { labelEn: "1 Month", labelAm: "1 ወር", price: 450, note: "Normal Funcam" },
+          { labelEn: "3 Months", labelAm: "3 ወር", price: 900, note: "Normal Funcam" },
+          { labelEn: "6 Months", labelAm: "6 ወር", price: 1650, note: "Normal Funcam" },
+          { labelEn: "12 Months", labelAm: "12 ወር", price: 3000, note: "Normal Funcam" }
+        ]
+      },
       {
         id: "gseek",
         tabEn: "Gseek",
@@ -353,7 +426,42 @@
     ];
 
     let selectedService = CATALOG[0];
-    let selectedPlan = CATALOG[0].plans[1];
+    let selectedPlan = getActivePlans(CATALOG[0])[0];
+
+    function getActivePlans(service) {
+      if (service.supportsTier && service.plansByTier) {
+        return service.plansByTier[funcamTier] || service.plans;
+      }
+      return service.plans;
+    }
+
+    function setFuncamTier(tier, fromModal = false) {
+      funcamTier = tier;
+      document.getElementById("tierNormalBtn").classList.toggle("active", tier === "normal_funcam");
+      document.getElementById("tierMigratedBtn").classList.toggle("active", tier === "ethioshare_to_funcam");
+      document.getElementById("modalTierSelect").value = tier;
+
+      if (selectedService.id === "funcam") {
+        const activePlans = getActivePlans(selectedService);
+        const matched = activePlans.find(p => p.labelEn === selectedPlan.labelEn);
+        selectedPlan = matched || activePlans[0];
+        renderPlans();
+        if (fromModal) {
+          const sName = lang === "en" ? selectedService.nameEn : selectedService.nameAm;
+          const pLabel = lang === "en" ? selectedPlan.labelEn : selectedPlan.labelAm;
+          const tierLabel = tier === "ethioshare_to_funcam" ? "Ethioshare → Funcam" : "Normal Funcam";
+          document.getElementById("modalSummary").innerText = `${sName} (${tierLabel}) · ${pLabel} — ${selectedPlan.price} ETB`;
+        }
+      }
+    }
+
+    function syncFuncamTierFromSerial() {
+      if (selectedService.id !== "funcam") return;
+      const serial = document.getElementById("serialInput").value.trim();
+      if (/^\d{12}$/.test(serial) && MIGRATED_ETHIOSHARE_SNS.has(serial)) {
+        setFuncamTier("ethioshare_to_funcam", true);
+      }
+    }
 
     function copyPhoneNumber() {
       const phone = "0933597487";
@@ -391,6 +499,10 @@
 
       document.getElementById("txtCheckTitle").innerText =
         lang === "en" ? "Check what your receiver can get" : "ዲኮደርዎ የሚቀበለውን ሰርቨር ይፈትሹ";
+      document.getElementById("tierNormalBtn").innerText =
+        lang === "en" ? "⚪️ Normal Funcam" : "⚪️ ኖርማል Funcam";
+      document.getElementById("tierMigratedBtn").innerText =
+        lang === "en" ? "⚫️ Ethioshare → Funcam" : "⚫️ ከEthioshare የተቀየሩ";
       document.getElementById("txtRefreshTitle").innerText =
         lang === "en" ? "🔄 Gseek not working? Refresh it" : "🔄 Gseek ካልሰራ Refresh ያድርጉ";
       document.getElementById("txtRefreshDesc").innerText =
@@ -399,6 +511,8 @@
           : "የ Gseek ፓኬጅ እያለዎት ቻናል ካልከፈተ ሪሲቨሩን ከፍተው Gseek ቻናል ላይ በማድረግ Refresh ይጫኑ።";
       document.getElementById("lblSerial").innerText =
         lang === "en" ? "Receiver serial number" : "የዲኮደር ሴሪያል ቁጥር (Receiver serial)";
+      document.getElementById("lblTier").innerText =
+        lang === "en" ? "Funcam Receiver Type" : "የFuncam ሪሲቨር ዓይነት";
       document.getElementById("txtSerialHint").innerHTML =
         lang === "en"
           ? "It's the 12-digit number before the dash (-) on the <b>About STB</b> screen."
@@ -421,12 +535,21 @@
           ? "⚠️ Please enter a valid 12-digit receiver serial number."
           : "⚠️ እባክዎ ትክክለኛ 12 አሃዝ የሪሲቨር ሴሪያል ቁጥር ያስገቡ።";
       } else {
-        res.style.background = "#dcfce7";
-        res.style.color = "#15803d";
-        res.innerText = lang === "en"
-          ? `✅ Serial ${val} is valid! Supports Gseek (Red), 24H Sport & VIP Servers.`
-          : `✅ ሴሪያል ቁጥር ${val} ትክክል ነው! Gseek (ቀይ)፣ 24H Sport እና VIP ሰርቨሮችን ይቀበላል።`;
+        const detectedTier = detectFuncamTier(val);
+        const isMigrated = detectedTier === "ethioshare_to_funcam";
+        res.style.background = isMigrated ? "#fef3c7" : "#dcfce7";
+        res.style.color = isMigrated ? "#92400e" : "#15803d";
+        res.innerText = isMigrated
+          ? (lang === "en"
+              ? `⚫️ Serial ${val} is marked as Ethioshare → Funcam (500 / 1,200 / 2,100 / 3,600 ETB).`
+              : `⚫️ ሴሪያል ${val} ከEthioshare ወደ Funcam የተቀየረ ነው (500 / 1,200 / 2,100 / 3,600 ብር)።`)
+          : (lang === "en"
+              ? `⚪️ Serial ${val} defaults to Normal Funcam (450 / 900 / 1,650 / 3,000 ETB). Confirm type at checkout if migrated.`
+              : `⚪️ ሴሪያል ${val} እንደ ኖርማል Funcam ተይዟል (450 / 900 / 1,650 / 3,000 ብር)። ከEthioshare የተቀየረ ከሆነ በትዕዛዝ ጊዜ ይምረጡ።`);
         document.getElementById("serialInput").value = val;
+        if (selectedService.id === "funcam") {
+          setFuncamTier(detectedTier);
+        }
       }
     }
 
@@ -451,7 +574,8 @@
         btn.innerText = lang === "en" ? srv.tabEn : srv.tabAm;
         btn.onclick = () => {
           selectedService = srv;
-          selectedPlan = srv.plans[0];
+          const activePlans = getActivePlans(srv);
+          selectedPlan = activePlans[0];
           renderTabs();
           renderPlans();
         };
@@ -460,12 +584,20 @@
     }
 
     function renderPlans() {
+      const tierBar = document.getElementById("funcamTierBar");
+      tierBar.classList.toggle("visible", selectedService.id === "funcam");
+
       document.getElementById("serviceTitle").innerText = lang === "en" ? selectedService.nameEn : selectedService.nameAm;
       document.getElementById("serviceDesc").innerText = lang === "en" ? selectedService.descEn : selectedService.descAm;
 
+      const activePlans = getActivePlans(selectedService);
+      if (!activePlans.some(p => p.labelEn === selectedPlan.labelEn)) {
+        selectedPlan = activePlans[0];
+      }
+
       const grid = document.getElementById("planGrid");
       grid.innerHTML = "";
-      selectedService.plans.forEach(plan => {
+      activePlans.forEach(plan => {
         const isSel = plan.labelEn === selectedPlan.labelEn;
         const card = document.createElement("div");
         card.className = "card" + (isSel ? " selected" : "");
@@ -492,7 +624,15 @@
     function openCheckout() {
       const sName = lang === "en" ? selectedService.nameEn : selectedService.nameAm;
       const pLabel = lang === "en" ? selectedPlan.labelEn : selectedPlan.labelAm;
-      document.getElementById("modalSummary").innerText = `${sName} · ${pLabel} — ${selectedPlan.price} ETB`;
+      const isFuncam = selectedService.id === "funcam";
+      const tierLabel = funcamTier === "ethioshare_to_funcam" ? "Ethioshare → Funcam" : "Normal Funcam";
+
+      document.getElementById("modalTierWrap").style.display = isFuncam ? "block" : "none";
+      document.getElementById("modalTierSelect").value = funcamTier;
+      document.getElementById("modalSummary").innerText = isFuncam
+        ? `${sName} (${tierLabel}) · ${pLabel} — ${selectedPlan.price} ETB`
+        : `${sName} · ${pLabel} — ${selectedPlan.price} ETB`;
+
       document.getElementById("errorStep1").style.display = "none";
       document.getElementById("errorStep2").style.display = "none";
 
@@ -550,9 +690,15 @@
       }
 
       const finalSerial = selectedService.needsSerial ? serial : "Not Required (Code)";
+      const tierValue = selectedService.id === "funcam" ? funcamTier : "n/a";
+      const tierLabel = selectedService.id === "funcam"
+        ? (funcamTier === "ethioshare_to_funcam" ? "Ethioshare → Funcam" : "Normal Funcam")
+        : "N/A";
+
       const fallbackMsg =
         `🛒 New Order (Zaknaz Store)\n` +
         `Service: ${selectedService.nameEn} (${selectedPlan.labelEn})\n` +
+        `Type: ${tierLabel}\n` +
         `Price: ${selectedPlan.price} ETB\n` +
         `Serial: ${finalSerial}\n` +
         `Telebirr Receipt: ${receipt}`;
@@ -560,6 +706,7 @@
       sendPayloadToBot({
         type: "order",
         service: selectedService.nameEn,
+        tier: tierValue,
         plan: selectedPlan.labelEn,
         price: selectedPlan.price,
         serial: finalSerial,
